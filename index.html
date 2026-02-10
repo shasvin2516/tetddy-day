@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Teddy Day ❤️</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: "Poppins", sans-serif;
+}
+
+body{
+    height:100vh;
+    background: linear-gradient(135deg,#ff9a9e,#fad0c4);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    overflow:hidden;
+    text-align:center;
+    color:white;
+}
+
+/* Main box */
+.container{
+    padding:25px;
+    animation: fadeIn 2s ease;
+    max-width:350px;
+}
+
+h1{
+    font-size:2rem;
+    margin-bottom:10px;
+    animation: floatText 3s ease-in-out infinite;
+}
+
+p{
+    font-size:1.05rem;
+    margin-bottom:20px;
+}
+
+/* Teddy */
+.teddy{
+    font-size:75px;
+    animation:bounce 2s infinite;
+}
+
+/* Button */
+button{
+    padding:12px 25px;
+    border:none;
+    border-radius:30px;
+    background:#ff4b7d;
+    color:white;
+    font-size:1rem;
+    cursor:pointer;
+    transition:.3s;
+    box-shadow:0 5px 15px rgba(0,0,0,.2);
+}
+
+button:hover{
+    transform:scale(1.05);
+    background:#ff1f5a;
+}
+
+/* Hidden message */
+.loveMsg{
+    display:none;
+    margin-top:15px;
+    font-size:1.1rem;
+    animation:fadeIn 1s ease forwards;
+}
+
+/* Slideshow */
+.slideshow{
+    width:120px;
+    height:120px;
+    margin:15px auto;
+    border-radius:50%;
+    overflow:hidden;
+    border:3px solid white;
+}
+
+.slideshow img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    position:absolute;
+    opacity:0;
+    animation:slideShow 9s infinite;
+}
+
+.slideshow img:nth-child(1){animation-delay:0s;}
+.slideshow img:nth-child(2){animation-delay:3s;}
+.slideshow img:nth-child(3){animation-delay:6s;}
+
+/* Floating hearts */
+.heart{
+    position:absolute;
+    bottom:-10px;
+    font-size:20px;
+    animation:floatUp linear infinite;
+    opacity:.7;
+}
+
+@keyframes floatUp{
+    to{
+        transform:translateY(-110vh);
+        opacity:0;
+    }
+}
+
+@keyframes bounce{
+    0%,100%{transform:translateY(0);}
+    50%{transform:translateY(-12px);}
+}
+
+@keyframes fadeIn{
+    from{opacity:0; transform:scale(.8);}
+    to{opacity:1; transform:scale(1);}
+}
+
+@keyframes floatText{
+    0%,100%{transform:translateY(0);}
+    50%{transform:translateY(-5px);}
+}
+
+@keyframes slideShow{
+    0%{opacity:0;}
+    10%{opacity:1;}
+    30%{opacity:1;}
+    40%{opacity:0;}
+    100%{opacity:0;}
+}
+
+@media(max-width:500px){
+    h1{font-size:1.7rem;}
+    .teddy{font-size:60px;}
+}
+</style>
+</head>
+
+<body>
+
+<!-- Background Music -->
+<audio autoplay loop>
+    <!-- Replace with your song link -->
+    <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<div class="container">
+
+    <div class="teddy">🧸</div>
+
+    <!-- CHANGE HER NAME HERE -->
+    <h1>Happy Teddy Day, Naviya ❤️</h1>
+
+    <!-- Photo slideshow -->
+    <div class="slideshow">
+        <!-- Replace with her photos -->
+        <img src="photo1.jpg">
+        <img src="photo2.jpg">
+        <img src="photo3.jpg">
+    </div>
+
+    <p>
+        This little teddy carries all my hugs,  
+        warmth, and love only for you.  
+        May your life always stay soft, sweet,  
+        and full of happiness like this teddy 🧸✨
+    </p>
+
+    <button onclick="showLove()">Tap for Surprise 💌</button>
+
+    <div class="loveMsg" id="loveMsg">
+        You are my safest place, my biggest smile,  
+        and the cutest happiness in my world 💖  
+        Happy Teddy Day, my love 🧸
+    </div>
+
+</div>
+
+<script>
+function showLove(){
+    document.getElementById("loveMsg").style.display="block";
+}
+
+/* Floating hearts generator */
+function createHeart(){
+    const heart=document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML="💗";
+    heart.style.left=Math.random()*100+"vw";
+    heart.style.animationDuration=(3+Math.random()*3)+"s";
+    document.body.appendChild(heart);
+
+    setTimeout(()=>heart.remove(),6000);
+}
+setInterval(createHeart,400);
+</script>
+
+</body>
+</html>
